@@ -42,7 +42,4 @@ if __name__ == "__main__":
     print(argmax(mat_vec(weights, a)))
     print(softmax(mat_vec(weights, a)))
     
-    # print(dot(a, b))
-    # print(mat_vec(c, a))
-    # print(add_vec(a, b))
-    # print(softmax(a))  # [0.09003057317038046, 0.24472847105479764, 0.6652409557748218]
+    print(f"строка добавлена Русланом чтобы показать изменения")
