@@ -13,6 +13,8 @@ class Data:
     '''
     def __init__(self, dir, train_dir="train", test_dir="test"):
         self.dir = dir
+        self.train_dir = train_dir
+        self.test_dir = test_dir
         self.train = (os.listdir(f"{dir}/{train_dir}"))
         self.test = (os.listdir(f"{dir}/{test_dir}"))
         self.categories = 10
@@ -31,7 +33,7 @@ class Data:
     def create_data(self, test=False, equability=False, amount=0):
         if equability:
             if amount == 0: amount = 1000
-        data_x = [load_file_to_matrix(file) for file in self.train]
+        data_x = [self.load_file_to_matrix(f"{self.dir}/{self.train_dir}/{file}") for file in self.train]
         data_y = [file[0] for file in self.train]
         return data_x, data_y
 

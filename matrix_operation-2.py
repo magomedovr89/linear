@@ -1,27 +1,3 @@
-from pprint import pprint
-
-a = [
-        [-3, 4, 5],
-        [2, -1, 0]
-    ]
-
-b = [
-        [1, 2, 3],
-        [0, 1, 2]
-     ]
-
-c = [
-        [1, 2],
-        [3, 4],
-        [5, 6]
-    ]
-
-d = [
-        [1, 3, 1],
-        [2, 0, 4]
-    ]
-
-
 def size_matrix(lst: list[list[int]]) -> tuple[int, int]:
     m, n = 0, 0
     if lst:
@@ -70,6 +46,7 @@ def matrix_mult_number(lst:list, number: int) -> list:
         res.append(temporary)
     return res
 
+
 def null_matrix(m:int =0, n:int =0) -> list:
     if m == n == 1:
         return [0]
@@ -85,6 +62,7 @@ def transporation_matrix(lst: list) -> list:
         for col_index in range(n):
             res[col_index][row_index] = lst[row_index][col_index]
     return res
+
 
 def is_size_equal_mult(lst_1: list, lst_2: list) -> bool:
     m, n = size_matrix(lst_1)
@@ -113,11 +91,6 @@ def ones_matrix(lst: list) -> list:
         res[index][index] = 1
     return res
 
-e = [
-        [2,  3, 4], # 1 0 0
-        [4,  3, 2], # 0 1 0
-        [2,  4, 3]  # 0 0 1
-    ]
 
 def print_matrix(lst):
     for row in lst:
@@ -125,8 +98,10 @@ def print_matrix(lst):
             print(col, end="\t")
         print()
 
+
 def is_square_matrix(lst):
     return size_matrix(lst)[0] == size_matrix(lst)[1]
+
 
 def union_square_matrix_and_ones_matrix(lst):
     m, n = size_matrix(lst)
@@ -134,6 +109,7 @@ def union_square_matrix_and_ones_matrix(lst):
     for row in range(n):
         lst[row] = lst[row] + ones[row]
     return lst
+
 
 def inverse_matrix(lst):
     m, n = size_matrix(lst)
@@ -161,12 +137,11 @@ def inverse_matrix(lst):
     inverse = [[round(number, 2) for number in row[n:]] for row in union]
     return inverse
 
-r = [[1, 1, 1, 6],
-     [2, -1, 3, 8],
-     [-1, 4, 2, 10]]
-
 
 def gausse_straight(lst):
+    '''
+    Фукция прописана с курса практикума Яндекса вместе с Али. 
+    '''
     m, n = size_matrix(lst)
     for col in range(n):
         for row in range(m):
@@ -185,28 +160,10 @@ def gausse_straight(lst):
                 lst[row][col] = lst[row][col] - (lst[row][col] / value) * value
     return lst
 
+
 def gause_reverse():
+
+    '''
+    Дописать с материалов Яндекса.
+    '''
     pass
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
